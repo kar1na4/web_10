@@ -1,0 +1,26 @@
+import './TimeCard.css';
+
+function TimeCard({ title, color, current, previous, timeframe }) {
+  const previousLabel = timeframe === 'daily' ? 'Yesterday' : 'Last Week';
+  
+  return (
+    <div className="time-card">
+      <div className={`time-card-accent ${color}`}></div>
+      <div className="time-card-content">
+        <div className="time-card-header">
+          <h3 className="time-card-title">{title}</h3>
+          <button className="time-card-menu">
+            <svg width="21" height="5" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.5 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" 
+                    fill="currentColor" fillRule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+        <div className="time-card-current">{current}hrs</div>
+        <div className="time-card-previous">{previousLabel} - {previous}hrs</div>
+      </div>
+    </div>
+  );
+}
+
+export default TimeCard;
